@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+    <HEAD  <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">>
+        <title>
+            MY BEST FRIEND
+        </title>
+    </HEAD>
+    <BODY>
+        <style>
+            BODY{
+                background-image: url(fondo_imagen.jpg);margin: 0%;padding: 0%;height: 100vh;
+                background-position: center;
+                }
+            .pinyon-script-regular {
+                    font-family: "Pinyon Script", cursive;
+                    font-weight: 400;
+                    font-style: normal;
+                    text-align: flex start;
+                    color: darkblue;
+                    font-size: 400%;
+                    display: flex;
+                    justify-content: center;
+            }
+                    .regalo{
+                        display: flex;
+                        justify-content:center ;
+                        align-items: center;
+                        width: 100%;
+                        margin-top: 20px;
+                    }
+                #regalo {
+                    width: 300px;
+                    height: auto;
+                    transition: transform 0.3s;
+                }
+                #regalo:hover {
+                    transform: scale(1.05);
+                }
+                .pinyon-script-regular {
+                    text-align: center;
+                    width: 100%;
+                    font-size: 400%;
+                    color: darkblue;
+                }
+                .flash {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100vw;
+                    height: 100vh;
+                    background-color: white;opacity: 0;
+                    pointer-events: none;z-index: 9999;
+                }
+                .animar-flash {
+                    animation: efectoFlash 1s forwards;
+                }
+                @keyframes efectoFlash {
+                0% { opacity: 0; }
+                50% { opacity: 1; } /* Punto máximo de luz */
+                100% { opacity: 1; } /* Se queda blanco para la transición */
+                }
+                .boton-reset {
+                    display: block;
+                    margin: 20px auto;
+                    padding: 10px 20px;
+                    background-color: #ff4d4d;
+                    color: white;
+                    border: none;
+                    border-radius: 5px;
+                    cursor: pointer;
+                    font-family: sans-serif;
+                }
+                .boton-reset:hover {
+                    background-color: #ff0000;
+                }
+        </style>
+        <div id="flash-screen" class="flash"></div>
+        <h1 class="pinyon-script-regular">Da click al regalo</h1>
+        <div class="regalo"><img id="regalo" src="regalo.png" style="cursor: pointer;"></div>
+        <button id="btnReset" class="boton-reset">Resetear Regalo</button>
+        <script>
+const regalo = document.getElementById('regalo');
+const btnReset = document.getElementById('btnReset');
+const flash = document.getElementById('flash-screen');
+
+// 1. Revisar si el regalo ya fue abierto anteriormente
+if (localStorage.getItem('regaloAbierto') === 'true') {
+    regalo.src = "regalo_abierto.png";
+}
+
+// 2. Lógica del click en el regalo
+regalo.addEventListener('click', () => {
+    // El mensaje del cuadro de texto ahora es "apodo"
+    let respuesta = prompt("apodo");
+
+    if (respuesta !== null) {
+        let nombreLimpio = respuesta.toLowerCase().trim();
+
+        // El nombre secreto es "mugrosa"
+        if (nombreLimpio === "mugrosa") { 
+            localStorage.setItem('regaloAbierto', 'true');
+            regalo.src = "regalo_abierto.png";
+
+            // Lanzar el efecto Flash
+            if (flash) flash.classList.add('animar-flash');
+
+            // Redirigir a la nueva ruta en MAYÚSCULAS
+            setTimeout(() => {
+                window.location.href = "CARTA_INDEX.HTML"; 
+            }, 1000);
+        } else {
+            alert("Nombre incorrecto. Inténtalo de nuevo.");
+        }
+    }
+});
+
+// 3. Botón para resetear todo
+if (btnReset) {
+    btnReset.addEventListener('click', () => {
+        localStorage.removeItem('regaloAbierto');
+        location.reload();
+    });
+}
+        </script>
+    </BODY>
+</html>

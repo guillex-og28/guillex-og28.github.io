@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi mejor amiga</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pinyon+Script&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --lila-fondo: #f3e5f5;
+            --lila-fuerte: #8e24aa;
+            --texto-oscuro: #4a148c;
+        }
+        * { box-sizing: border-box; }
+        body {
+            background-color: var(--lila-fondo);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Dancing Script', cursive;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: clamp(20px, 5vw, 40px);
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 15px 35px rgba(142, 36, 170, 0.1);
+            animation: fadeIn 1.2s ease-out;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        h1 { font-family: 'Pinyon Script', cursive; font-size: clamp(3rem, 12vw, 5rem); color: var(--lila-fuerte); margin: 0; }
+
+        /* Estilo de la imagen de Snoopy */
+        .snoopy-img {
+            width: 120px; /* Ajusta el tamaño según tu imagen */
+            height: auto;
+            margin-bottom: -10px; /* Lo acerca al pastel */
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+            animation: flotar 3s ease-in-out infinite;
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cake { position: relative; width: 160px; height: 100px; margin: 10px auto 20px auto; }
+        .layer { position: absolute; width: 100%; border-radius: 50% / 20%; }
+        .layer-1 { height: 60px; bottom: 0; background: #ce93d8; }
+        .layer-2 { height: 50px; bottom: 20px; background: #e1bee7; width: 80%; left: 10%; }
+        .layer-3 { height: 40px; bottom: 35px; background: #f3e5f5; width: 60%; left: 20%; }
+        .candle { position: absolute; background: #7c4dff; width: 8px; height: 35px; top: 15px; left: calc(50% - 4px); border-radius: 4px; z-index: 5; }
+        .flame { position: absolute; background: orange; width: 12px; height: 18px; border-radius: 50% 50% 20% 20%; top: -20px; left: -2px; animation: flicker 0.1s infinite alternate; box-shadow: 0 0 10px orange; }
+        @keyframes flicker { to { transform: scale(1.1); } }
+
+        .romanos { margin: 15px 0; }
+        .felices { font-size: 1.5rem; color: var(--lila-fuerte); margin: 0; }
+        .xvi { 
+            font-family: 'Playfair Display', serif; 
+            font-size: clamp(3.5rem, 15vw, 5.5rem); 
+            font-style: italic; 
+            color: var(--texto-oscuro); 
+            letter-spacing: 8px; 
+            margin: 0; 
+        }
+
+        .mensaje { font-size: clamp(1rem, 4vw, 1.3rem); color: var(--texto-oscuro); line-height: 1.5; margin: 20px 0; font-weight: bold; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--lila-fuerte);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: sans-serif;
+            font-size: 0.85rem;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .btn:hover { background: #7b1fa2; transform: translateY(-3px); }
+
+        .confetti { position: fixed; width: 8px; height: 8px; z-index: 1; animation: caer linear forwards; pointer-events: none; }
+        @keyframes caer { to { transform: translateY(110vh) rotate(720deg); } }
+
+        .audio-invisible { display: none; }
+    </style>
+</head>
+<body>
+
+    <audio id="audio1" class="audio-invisible">
+        <source src="musica1.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="audio2" class="audio-invisible">
+        <source src="musica2.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+        <h1>¡Hola mugrosa! ✨</h1>
+        
+        <img src="snoopy.png" alt="Snoopy" class="snoopy-img">
+
+        <div class="cake">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="layer layer-1"></div>
+            <div class="layer layer-2"></div>
+            <div class="layer layer-3"></div>
+        </div>
+
+        <div class="romanos">
+            <p class="felices">Felices</p>
+            <p class="xvi">XVI años</p>
+        </div>
+
+        <div class="mensaje">
+            espero que te la pases muy bien en tu dia.<br>
+            Te aprecio mucho eres muy importante para mi, cuídate un chingo, espero verte pronto. <br>
+            Nunca dejes de ser mi amiga. Te quiero un chingo mugrosa.
+        </div>
+        <a href="index.html" class="btn">REGRESAR</a>
+    </div>
+
+    <script>
+        if (localStorage.getItem('regaloAbierto') !== 'true') {
+            window.location.href = "index.html"; 
+        }
+
+        const audio1 = document.getElementById('audio1');
+        const audio2 = document.getElementById('audio2');
+
+        function reproducirAudios() {
+            audio1.play().catch(e => console.log("Esperando click..."));
+        }
+
+        audio1.onended = () => audio2.play();
+
+        window.addEventListener('load', reproducirAudios);
+        document.body.addEventListener('click', reproducirAudios, { once: true });
+
+        function crearConfeti() {
+            const colores = ['#ce93d8', '#ba68c8', '#9c27b0', '#f3e5f5'];
+            const c = document.createElement('div');
+            c.className = 'confetti';
+            c.style.left = Math.random() * 100 + "vw";
+            c.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+            c.style.top = "-10px";
+            c.style.animationDuration = (Math.random() * 2 + 3) + "s";
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 5000);
+        }
+        setInterval(crearConfeti, 200);
+    </script>
+</body>
+</html>
